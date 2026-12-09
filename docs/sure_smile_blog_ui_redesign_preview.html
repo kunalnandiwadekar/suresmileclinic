@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sure Smile Dental Clinic — Blog UI Redesign Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FCF9F7',
+            roseBrand: '#9D2B52',
+            roseDark: '#7D1E3F',
+            roseSoft: '#FDF2F6',
+            roseTint: '#F7E6EC',
+            espresso: '#2B111A',
+            ink: '#26181D',
+            muted: '#6E5A61',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FCF9F7;
+      color: #26181D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(157, 43, 82, 0.065) 0%, transparent 38%),
+        radial-gradient(circle at 92% 28%, rgba(240, 148, 181, 0.09) 0%, transparent 42%);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .card-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -14px rgba(157, 43, 82, 0.18);
+      border-color: rgba(157, 43, 82, 0.45);
+    }
+    .card-hover:hover .card-graphic {
+      transform: scale(1.06) translateY(-3px);
+    }
+    .card-graphic {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shine-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: rotate(22deg);
+      transition: left 0.65s ease;
+    }
+    .shine-btn:hover::after {
+      left: 130%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-roseBrand selection:text-white">
+
+  <!-- READING PROGRESS BAR (VISIBLE ON ARTICLE VIEW) -->
+  <div id="reading-progress-wrap" class="hidden fixed top-0 left-0 right-0 z-[60] h-1 bg-roseTint">
+    <div id="reading-progress-bar" class="h-full bg-gradient-to-r from-roseBrand via-pink-500 to-roseDark w-0 transition-all duration-150"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOP INTERACTIVE PREVIEW SWITCHER BAR                      -->
+  <!-- ========================================================= -->
+  <div class="sticky top-0 z-50 bg-espresso text-white border-b border-white/10 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-white/85">UI Redesign Preview</span>
+        <span class="hidden md:inline text-xs text-white/50">• Upgraded Individual Blog Page active (switch anytime)</span>
+      </div>
+      <div class="inline-flex rounded-full bg-white/10 p-1">
+        <button
+          id="tab-listing"
+          onclick="switchView('listing')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-white/75 hover:text-white"
+        >
+          1. All Blogs Page (/blog)
+        </button>
+        <button
+          id="tab-article"
+          onclick="switchView('article')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-roseBrand text-white shadow-sm"
+        >
+          2. Individual Blog Page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SHARED WEBSITE NAVBAR (MATCHING SURESMILECLINIC.COM)      -->
+  <!-- ========================================================= -->
+  <header class="bg-cream/95 backdrop-blur-md border-b border-roseBrand/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <button onclick="switchView('listing')" class="flex items-center gap-2 text-left group focus:outline-none">
+        <div class="relative flex items-center">
+          <svg class="w-40 sm:w-44 h-11" viewBox="0 0 220 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 35C36 49 162 49 182 33" stroke="#F094B5" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 16C12 22 12 34 22 40" stroke="#F094B5" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M184 15C194 21 194 33 184 39" stroke="#F094B5" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="31" y="31" fill="#F094B5" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">sure smile</text>
+            <text x="172" y="16" fill="#F094B5" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9">®</text>
+            <text x="33" y="42" fill="#E3779E" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="7.2" letter-spacing="0.2">dental clinic &amp; orthodontic centre</text>
+          </svg>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/80">
+        <a href="#services" onclick="event.preventDefault(); openBookingModal('General Inquiry')" class="hover:text-roseBrand transition-colors">Services</a>
+        <a href="#technology" onclick="event.preventDefault(); openBookingModal('Technology Inquiry')" class="hover:text-roseBrand transition-colors">Technology</a>
+        <a href="#doctors" onclick="event.preventDefault(); switchView('article')" class="hover:text-roseBrand transition-colors">Doctors</a>
+        <button onclick="switchView('listing')" class="text-roseBrand font-semibold relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-roseBrand after:rounded-full">Blog</button>
+        <a href="#footer-contact" class="hover:text-roseBrand transition-colors">Location</a>
+        <a href="#footer-contact" class="hover:text-roseBrand transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="openBookingModal('Appointment Request')"
+          class="shine-btn bg-gradient-to-r from-roseBrand to-roseDark hover:from-roseDark hover:to-roseBrand text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-md shadow-roseBrand/20 hover:shadow-lg transition-all"
+        >
+          Book Appointment
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: BLOG LISTING PAGE (/blog)                         -->
+  <!-- ========================================================= -->
+  <main id="view-listing" class="hidden flex-1 py-10 sm:py-16 relative overflow-hidden">
+    <!-- Decorative Floating Blur Orbs -->
+    <div class="pointer-events-none absolute -top-24 right-10 w-80 h-80 rounded-full bg-pink-200/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-96 -left-24 w-72 h-72 rounded-full bg-roseBrand/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+
+      <!-- Top Bar: Back Link + Clinic Trust Pill -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-7">
+        <button onclick="openBookingModal('Home Navigation')" class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-roseBrand hover:text-roseDark transition-colors group">
+          <span class="w-7 h-7 rounded-full bg-white border border-roseBrand/20 flex items-center justify-center group-hover:-translate-x-0.5 transition-transform">←</span>
+          <span>BACK TO HOME</span>
+        </button>
+
+        <div class="inline-flex items-center gap-2 bg-white/90 border border-roseBrand/15 px-3.5 py-1.5 rounded-full text-[11px] font-medium text-muted shadow-2xs">
+          <span class="text-roseBrand">✦</span>
+          <span>Medically reviewed by <strong class="text-ink font-semibold">Dr. Vishal Dhanjani (MDS)</strong></span>
+        </div>
+      </div>
+
+      <!-- Luxury Editorial Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-9">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.18em] uppercase text-roseBrand mb-3 bg-roseSoft px-3.5 py-1 rounded-full border border-roseBrand/15">
+            <span class="w-1.5 h-1.5 rounded-full bg-roseBrand"></span>
+            <span>SURE SMILE JOURNAL</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-semibold leading-[1.03] text-ink tracking-tight">
+            Dental Health <span class="italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-roseBrand via-pink-600 to-roseDark">Articles</span>
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-base sm:text-[17px] text-muted leading-relaxed border-l-2 border-roseBrand/30 pl-4">
+            Expert insights, tips, and the latest in dental care from our experienced team at Sure Smile Dental Clinic.
+          </p>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Category Filter Dock -->
+      <div id="filter-pills" class="glass-panel rounded-2xl sm:rounded-full border border-roseBrand/15 p-2 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="filterPosts('All')" data-cat="All" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-roseBrand to-roseDark text-white shadow-sm transition-all">
+            All Articles <span class="ml-1 opacity-80 text-[11px]">(4)</span>
+          </button>
+          <button onclick="filterPosts('Orthodontics')" data-cat="Orthodontics" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink/75 hover:bg-roseSoft hover:text-roseBrand transition-all">
+            Orthodontics
+          </button>
+          <button onclick="filterPosts('Root Canal')" data-cat="Root Canal" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink/75 hover:bg-roseSoft hover:text-roseBrand transition-all">
+            Root Canal
+          </button>
+          <button onclick="filterPosts('General Dentistry')" data-cat="General Dentistry" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink/75 hover:bg-roseSoft hover:text-roseBrand transition-all">
+            General Dentistry
+          </button>
+          <button onclick="filterPosts('Dental Implants')" data-cat="Dental Implants" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink/75 hover:bg-roseSoft hover:text-roseBrand transition-all">
+            Dental Implants
+          </button>
+        </div>
+        <span class="hidden md:inline-block pr-4 text-xs text-muted font-medium">
+          Khar West, Mumbai
+        </span>
+      </div>
+
+      <!-- FEATURED ARTICLE BENTO HERO CARD -->
+      <section id="featured-card" data-category="Orthodontics" class="mt-9">
+        <article
+          onclick="switchView('article')"
+          class="group cursor-pointer bg-white rounded-[30px] border border-roseBrand/15 overflow-hidden card-hover grid grid-cols-1 lg:grid-cols-12 shadow-[0_14px_34px_-16px_rgba(43,17,26,0.12)]"
+        >
+          <!-- Left Visual Slot with Soft Editorial Arch & Floating Pill -->
+          <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[370px] bg-gradient-to-br from-[#F7F9FC] via-[#EEF3F8] to-[#F9ECF1] overflow-hidden flex items-center justify-center p-6 sm:p-10">
+            <!-- Subtle decorative rings -->
+            <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full border border-roseBrand/10"></div>
+            <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/60 blur-xl"></div>
+
+            <div class="absolute top-5 left-5 z-10 inline-flex items-center gap-2 bg-espresso text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-pink-400 animate-ping"></span>
+              Editor's Pick
+            </div>
+
+            <div class="absolute bottom-4 left-5 z-10 hidden sm:inline-flex items-center gap-2 bg-white/85 backdrop-blur-md text-[11px] font-semibold text-ink/80 px-3 py-1 rounded-full border border-roseBrand/10">
+              <span>Clear Aligners vs. Braces Guide</span>
+            </div>
+
+            <!-- Clinical High-Detail Illustration matching braces-vs-clear-aligners.webp -->
+            <svg class="card-graphic w-full max-w-md h-auto drop-shadow-lg relative z-10" viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                </g>
+                <!-- Lower Teeth Row -->
+                <g fill="#FFFDF9" stroke="#E2E8F0" stroke-width="1.2">
+                  <rect x="38" y="88" width="17" height="28" rx="6"/>
+                  <rect x="56" y="88" width="19" height="30" rx="6"/>
+                  <rect x="76" y="88" width="20" height="31" rx="6"/>
+                  <rect x="97" y="88" width="20" height="31" rx="6"/>
+                  <rect x="118" y="88" width="19" height="30" rx="6"/>
+                  <rect x="138" y="88" width="17" height="28" rx="6"/>
+                </g>
+                <!-- Archwire & Orthodontic Brackets -->
+                <line x1="34" y1="70" x2="160" y2="70" stroke="#64748B" stroke-width="2"/>
+                <line x1="36" y1="102" x2="158" y2="102" stroke="#64748B" stroke-width="2"/>
+                <g fill="#94A3B8" stroke="#475569" stroke-width="1">
+                  <rect x="42" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="62" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="83" y="66" width="7" height="8" rx="1.5"/>
+                  <rect x="105" y="66" width="7" height="8" rx="1.5"/>
+                  <rect x="126" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="147" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="43" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="62" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="83" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="104" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="124" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="144" y="98" width="6" height="8" rx="1.5"/>
+                </g>
+              </g>
+              <text x="240" y="268" text-anchor="middle" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600">braces-vs-clear-aligners.webp</text>
+            </svg>
+          </div>
+
+          <!-- Right Content Slot (5 cols) -->
+          <div class="lg:col-span-5 p-7 sm:p-10 lg:p-11 flex flex-col justify-between bg-gradient-to-b from-white to-cream/50">
+            <div>
+              <div class="flex items-center gap-2.5 text-xs font-bold tracking-wider uppercase text-roseBrand">
+                <span class="bg-roseSoft px-2.5 py-1 rounded-md">ORTHODONTICS</span>
+                <span class="text-muted/50">•</span>
+                <span class="font-medium normal-case tracking-normal text-muted">2 min read</span>
+              </div>
+
+              <h2 class="mt-4 font-serif text-3xl sm:text-[38px] font-semibold leading-[1.12] text-ink group-hover:text-roseBrand transition-colors">
+                Braces vs Clear Aligners: Which Is Right for You?
+              </h2>
+
+              <p class="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed">
+                How metal braces, ceramic braces and clear aligners differ in comfort, visibility, treatment and care, and how your dentist decides which suits you.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-roseBrand/10 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-roseBrand to-roseDark text-white flex items-center justify-center font-serif font-bold text-sm shadow-xs">
+                  VD
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-ink">By Dr. Vishal Dhanjani</p>
+                  <p class="text-[11px] text-muted">MDS Orthodontics • Oct 22, 2026</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-roseBrand group-hover:bg-roseDark px-4 py-2 rounded-full shadow-xs transition-all">
+                Read <span>→</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3-COLUMN SECONDARY ARTICLES GRID (VISUAL CARDS) -->
+      <section class="mt-10">
+        <div class="flex items-center justify-between mb-5">
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-muted">Latest Clinical Guides</p>
+          <div class="h-px flex-1 bg-roseBrand/10 ml-4"></div>
+        </div>
+
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+          <!-- CARD 1: ROOT CANAL -->
+          <article
+            data-category="Root Canal"
+            onclick="switchView('article')"
+            class="article-card group cursor-pointer bg-white rounded-[24px] border border-roseBrand/15 overflow-hidden flex flex-col card-hover shadow-2xs"
+          >
+            <!-- 16:9 Visual Header: is-root-canal-painful.webp -->
+            <div class="aspect-video bg-gradient-to-br from-[#EAF5F5] via-[#E1EFEF] to-[#D4E7E7] relative overflow-hidden flex items-center justify-center p-4">
+              <span class="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider text-roseBrand px-2.5 py-1 rounded-full shadow-2xs">
+                Root Canal
+              </span>
+              <span class="absolute top-3 right-3 z-10 bg-espresso/80 text-white text-[10px] font-medium px-2.5 py-1 rounded-full">
+                1 min read
+              </span>
+              <svg class="card-graphic w-full max-w-[260px] h-auto" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dental Chair & Tooth Anatomy Cross-Section -->
+                <path d="M55 140C55 110 75 96 105 96H145C160 96 170 106 170 120V145H55V140Z" fill="#7AB3B5"/>
+                <rect x="48" y="64" width="24" height="58" rx="12" fill="#8EC3C5"/>
+                <circle cx="135" cy="38" r="16" fill="white" stroke="#94A3B8" stroke-width="2"/>
+                <path d="M135 54V82H105" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                <!-- Cross-section Tooth Model -->
+                <g transform="translate(198, 42)">
+                  <rect x="0" y="88" width="76" height="12" rx="4" fill="#CBD5E1"/>
+                  <path d="M14 28C14 14 26 8 38 8C50 8 62 14 62 28C62 42 56 54 53 88H43L38 62L33 88H23C20 54 14 42 14 28Z" fill="#FFFDF9" stroke="#CBD5E1" stroke-width="2"/>
+                  <path d="M27 32C27 24 32 20 38 20C44 20 49 24 49 32C49 42 46 56 46 82H43L38 56L33 82H30C30 56 27 42 27 32Z" fill="#E11D48" fill-opacity="0.78"/>
+                </g>
+                <text x="160" y="172" text-anchor="middle" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="600">is-root-canal-painful.webp</text>
+              </svg>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-[11px] font-medium text-muted">
+                  <span>Oct 22, 2026</span>
+                  <span>•</span>
+                  <span>Pain-Free Dentistry</span>
+                </div>
+
+                <h3 class="mt-2 font-serif text-2xl font-semibold leading-snug text-ink group-hover:text-roseBrand transition-colors">
+                  Is a Root Canal Painful? What to Expect
+                </h3>
+
+                <p class="mt-2.5 text-sm text-muted leading-relaxed line-clamp-3">
+                  What a root canal feels like today, why it is done, how long recovery takes, and when to see a dentist.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-roseBrand/10 flex items-center justify-between text-xs font-bold text-roseBrand">
+                <span>Read article</span>
+                <span class="w-7 h-7 rounded-full bg-roseSoft group-hover:bg-roseBrand group-hover:text-white flex items-center justify-center transition-colors">→</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: GENERAL DENTISTRY -->
+          <article
+            data-category="General Dentistry"
+            onclick="switchView('article')"
+            class="article-card group cursor-pointer bg-white rounded-[24px] border border-roseBrand/15 overflow-hidden flex flex-col card-hover shadow-2xs"
+          >
+            <!-- 16:9 Visual Header: how-often-visit-dentist.webp -->
+            <div class="aspect-video bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E5EBF2] relative overflow-hidden flex items-center justify-center p-4">
+              <span class="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider text-roseBrand px-2.5 py-1 rounded-full shadow-2xs">
+                General Dentistry
+              </span>
+              <span class="absolute top-3 right-3 z-10 bg-espresso/80 text-white text-[10px] font-medium px-2.5 py-1 rounded-full">
+                1 min read
+              </span>
+              <svg class="card-graphic w-full max-w-[260px] h-auto" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dental Mirror, Explorer Probe, Toothbrush & Floss Flatlay -->
+                <g transform="rotate(-14 95 90)">
+                  <rect x="92" y="54" width="6" height="88" rx="3" fill="#94A3B8"/>
+                  <circle cx="95" cy="42" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
+                </g>
+                <g transform="rotate(-14 135 90)">
+                  <rect x="133" y="42" width="5" height="98" rx="2.5" fill="#94A3B8"/>
+                  <path d="M135.5 42L129 28L136 22" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g transform="rotate(-14 180 90)">
+                  <rect x="174" y="48" width="10" height="94" rx="5" fill="#E7D7C1"/>
+                  <rect x="163" y="34" width="14" height="22" rx="3" fill="#FFFBEB" stroke="#D6D3D1"/>
+                </g>
+                <!-- Dental Floss Case -->
+                <rect x="218" y="68" width="36" height="44" rx="8" fill="white" stroke="#CBD5E1" stroke-width="2"/>
+                <circle cx="236" cy="92" r="10" stroke="#94A3B8" stroke-width="2"/>
+                <text x="160" y="172" text-anchor="middle" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="600">how-often-visit-dentist.webp</text>
+              </svg>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-[11px] font-medium text-muted">
+                  <span>Oct 22, 2026</span>
+                  <span>•</span>
+                  <span>Preventive Care</span>
+                </div>
+
+                <h3 class="mt-2 font-serif text-2xl font-semibold leading-snug text-ink group-hover:text-roseBrand transition-colors">
+                  How Often Should You Visit the Dentist?
+                </h3>
+
+                <p class="mt-2.5 text-sm text-muted leading-relaxed line-clamp-3">
+                  How often to have a dental check-up and cleaning, who needs to go more often, and what happens at a routine visit.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-roseBrand/10 flex items-center justify-between text-xs font-bold text-roseBrand">
+                <span>Read article</span>
+                <span class="w-7 h-7 rounded-full bg-roseSoft group-hover:bg-roseBrand group-hover:text-white flex items-center justify-center transition-colors">→</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: DENTAL IMPLANTS -->
+          <article
+            data-category="Dental Implants"
+            onclick="switchView('article')"
+            class="article-card group cursor-pointer bg-white rounded-[24px] border border-roseBrand/15 overflow-hidden flex flex-col card-hover shadow-2xs"
+          >
+            <!-- 16:9 Visual Header: dental-implant-cost-mumbai.webp -->
+            <div class="aspect-video bg-gradient-to-br from-[#F1F5F9] via-[#E8EEF5] to-[#DCE4EE] relative overflow-hidden flex items-center justify-center p-4">
+              <span class="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider text-roseBrand px-2.5 py-1 rounded-full shadow-2xs">
+                Dental Implants
+              </span>
+              <span class="absolute top-3 right-3 z-10 bg-espresso/80 text-white text-[10px] font-medium px-2.5 py-1 rounded-full">
+                2 min read
+              </span>
+              <svg class="card-graphic w-full max-w-[260px] h-auto" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stainless Tray + Transparent Jaw Implant Model -->
+                <path d="M40 132H280L264 148H56L40 132Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+                <!-- Clear Acrylic Jaw Model -->
+                <rect x="104" y="34" width="112" height="96" rx="16" fill="white" fill-opacity="0.7" stroke="#94A3B8" stroke-width="1.8"/>
+                <!-- Teeth & Titanium Implant Screw -->
+                <rect x="122" y="54" width="22" height="32" rx="6" fill="#FFFDF9" stroke="#CBD5E1"/>
+                <rect x="148" y="52" width="24" height="34" rx="7" fill="#FFFDF9" stroke="#94A3B8" stroke-width="1.5"/>
+                <rect x="176" y="54" width="22" height="32" rx="6" fill="#FFFDF9" stroke="#CBD5E1"/>
+                <!-- Titanium Screw Fixture -->
+                <rect x="155" y="86" width="10" height="34" rx="3" fill="#64748B"/>
+                <line x1="153" y1="93" x2="167" y2="93" stroke="#334155" stroke-width="2"/>
+                <line x1="153" y1="100" x2="167" y2="100" stroke="#334155" stroke-width="2"/>
+                <line x1="153" y1="107" x2="167" y2="107" stroke="#334155" stroke-width="2"/>
+                <line x1="153" y1="114" x2="167" y2="114" stroke="#334155" stroke-width="2"/>
+                <text x="160" y="172" text-anchor="middle" fill="#64748B" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="600">dental-implant-cost-mumbai.webp</text>
+              </svg>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-[11px] font-medium text-muted">
+                  <span>Oct 18, 2026</span>
+                  <span>•</span>
+                  <span>Mumbai Pricing Guide</span>
+                </div>
+
+                <h3 class="mt-2 font-serif text-2xl font-semibold leading-snug text-ink group-hover:text-roseBrand transition-colors">
+                  Dental Implant Cost in Mumbai: What You Actually Pay For
+                </h3>
+
+                <p class="mt-2.5 text-sm text-muted leading-relaxed line-clamp-3">
+                  What affects the cost of a dental implant in Mumbai, what the price usually includes, and the questions to ask your dentist before you decide.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-roseBrand/10 flex items-center justify-between text-xs font-bold text-roseBrand">
+                <span>Read article</span>
+                <span class="w-7 h-7 rounded-full bg-roseSoft group-hover:bg-roseBrand group-hover:text-white flex items-center justify-center transition-colors">→</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- EYE-CATCHING CLINIC BANNER CTA AT BOTTOM OF BLOG INDEX -->
+      <section class="mt-14 bg-gradient-to-r from-espresso via-[#3B1724] to-roseDark text-white rounded-[28px] p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-pink-400/15 blur-2xl"></div>
+        <div class="max-w-xl relative z-10">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-pink-300 bg-white/10 px-3 py-1 rounded-full">
+            Khar West, Mumbai
+          </span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold leading-tight">
+            Have a question about your smile?
+          </h2>
+          <p class="mt-2 text-sm text-white/80">
+            Book a personalized consultation with Dr. Vishal Dhanjani and our specialist team. Consultation starts at ₹500.
+          </p>
+        </div>
+        <button
+          onclick="openBookingModal('Consultation from Blog Index')"
+          class="shine-btn relative z-10 bg-white text-espresso hover:bg-roseSoft font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md transition-all shrink-0"
+        >
+          Book Your Visit →
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: INDIVIDUAL BLOG POST PAGE (MAGAZINE EDITORIAL)    -->
+  <!-- ========================================================= -->
+  <main id="view-article" class="flex-1 py-8 sm:py-14 relative overflow-x-clip">
+    <!-- Subtle Ambient Orbs -->
+    <div class="pointer-events-none absolute -top-28 right-0 w-96 h-96 rounded-full bg-pink-200/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-[540px] -left-24 w-80 h-80 rounded-full bg-roseBrand/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+
+      <!-- Top Breadcrumb & Share Strip -->
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <button onclick="switchView('listing')" class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-roseBrand hover:text-roseDark transition-colors group">
+          <span class="w-7 h-7 rounded-full bg-white border border-roseBrand/20 flex items-center justify-center group-hover:-translate-x-0.5 transition-transform shadow-2xs">←</span>
+          <span>BACK TO BLOG</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-muted bg-white/85 border border-roseBrand/10 px-3 py-1 rounded-full">
+            <span class="text-roseBrand">✦</span> Sure Smile Clinical Journal
+          </span>
+          <button onclick="copyArticleLink()" id="copy-link-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink/80 hover:text-roseBrand bg-white border border-roseBrand/15 px-3.5 py-1.5 rounded-full shadow-2xs transition-colors">
+            <span>🔗</span> <span id="copy-link-label">Share Article</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. EDITORIAL 2-COLUMN SPLIT HERO SHOWCASE -->
+      <header class="bg-white rounded-[32px] border border-roseBrand/15 p-6 sm:p-10 lg:p-12 shadow-[0_18px_45px_-18px_rgba(43,17,26,0.12)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Editorial Column (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] uppercase text-roseBrand bg-roseSoft px-3.5 py-1.5 rounded-full border border-roseBrand/15">
+                <span class="w-1.5 h-1.5 rounded-full bg-roseBrand"></span>
+                ORTHODONTICS
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-muted bg-cream px-3 py-1.5 rounded-full border border-roseBrand/10">
+                🕒 2 min read
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-muted bg-cream px-3 py-1.5 rounded-full border border-roseBrand/10">
+                Published October 22, 2026
+              </span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-semibold leading-[1.06] text-ink tracking-tight">
+              Braces vs Clear Aligners: <span class="italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-roseBrand via-pink-600 to-roseDark">Which Is Right for You?</span>
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+              How metal braces, ceramic braces and clear aligners differ in comfort, visibility, treatment and care, and how your dentist decides which suits you.
+            </p>
+          </div>
+
+          <!-- Sleek Compact Author Pill -->
+          <div class="mt-7 pt-6 border-t border-roseBrand/10 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-roseBrand to-roseDark text-white flex items-center justify-center font-serif font-bold text-lg shrink-0 shadow-sm ring-4 ring-roseSoft">
+                VD
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-roseBrand">Written by</p>
+                <p class="text-xs sm:text-sm font-bold text-ink leading-snug">
+                  Dr. Vishal Dhanjani, Orthodontist &amp; Dentist
+                </p>
+                <p class="text-[11px] text-muted">
+                  MDS, Orthodontics &amp; Dentofacial Orthopaedics
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-[24px] overflow-hidden border border-roseBrand/20 bg-gradient-to-br from-[#F7F9FC] via-[#EEF3F8] to-[#F9ECF1] p-5 sm:p-6 shadow-inner">
+            <!-- Subtle Corner Accent Frame -->
+            <div class="pointer-events-none absolute inset-2.5 rounded-[18px] border border-white/80"></div>
+
+            <!-- Floating Caption Badge -->
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 bg-espresso text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
+                Clinical Guide
+              </span>
+              <span class="text-[10px] font-semibold text-ink/70 bg-white/85 backdrop-blur-xs px-2.5 py-1 rounded-full border border-roseBrand/10">
+                Khar West, Mumbai
+              </span>
+            </div>
+
+            <!-- Clinical Visual Illustration -->
+            <svg class="w-full h-auto drop-shadow-md relative z-10 my-1" viewBox="0 0 480 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="240" cy="234" rx="205" ry="15" fill="#CBD5E1" fill-opacity="0.45"/>
+              <!-- Clear Aligner Case & Transparent Aligner Tray -->
+              <g transform="translate(46, 26)">
+                <ellipse cx="82" cy="166" rx="74" ry="22" fill="#1E293B"/>
+                <ellipse cx="82" cy="161" rx="70" ry="19" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                <path d="M16 153C16 93 45 40 82 40C119 40 148 93 148 153" fill="#1E293B"/>
+                <path d="M22 151C22 96 48 46 82 46C116 46 142 96 142 151" fill="#0F172A" stroke="#E2E8F0" stroke-width="3"/>
+                <path d="M34 154C34 132 55 122 82 122C109 122 130 132 130 154C130 162 118 166 106 162C98 159 90 157 82 157C74 157 66 159 58 162C46 166 34 162 34 154Z" fill="white" fill-opacity="0.45" stroke="white" stroke-width="2.2"/>
+              </g>
+              <!-- Typodont Braces Model -->
+              <g transform="translate(248, 56)">
+                <rect x="24" y="20" width="144" height="132" rx="34" fill="#E8A598"/>
+                <rect x="30" y="26" width="132" height="120" rx="28" fill="#DFA093"/>
+                <g fill="#FFFDF9" stroke="#E2E8F0" stroke-width="1.2">
+                  <rect x="36" y="56" width="18" height="30" rx="6"/>
+                  <rect x="55" y="53" width="20" height="33" rx="6"/>
+                  <rect x="76" y="51" width="21" height="35" rx="6"/>
+                  <rect x="98" y="51" width="21" height="35" rx="6"/>
+                  <rect x="120" y="53" width="20" height="33" rx="6"/>
+                  <rect x="141" y="56" width="18" height="30" rx="6"/>
+                </g>
+                <g fill="#FFFDF9" stroke="#E2E8F0" stroke-width="1.2">
+                  <rect x="38" y="88" width="17" height="28" rx="6"/>
+                  <rect x="56" y="88" width="19" height="30" rx="6"/>
+                  <rect x="76" y="88" width="20" height="31" rx="6"/>
+                  <rect x="97" y="88" width="20" height="31" rx="6"/>
+                  <rect x="118" y="88" width="19" height="30" rx="6"/>
+                  <rect x="138" y="88" width="17" height="28" rx="6"/>
+                </g>
+                <line x1="34" y1="70" x2="160" y2="70" stroke="#64748B" stroke-width="2"/>
+                <line x1="36" y1="102" x2="158" y2="102" stroke="#64748B" stroke-width="2"/>
+                <g fill="#94A3B8" stroke="#475569" stroke-width="1">
+                  <rect x="42" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="62" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="83" y="66" width="7" height="8" rx="1.5"/>
+                  <rect x="105" y="66" width="7" height="8" rx="1.5"/>
+                  <rect x="126" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="147" y="66" width="6" height="8" rx="1.5"/>
+                  <rect x="43" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="62" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="83" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="104" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="124" y="98" width="6" height="8" rx="1.5"/>
+                  <rect x="144" y="98" width="6" height="8" rx="1.5"/>
+                </g>
+              </g>
+            </svg>
+
+            <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-600 pt-2 border-t border-slate-200/70">
+              <span class="font-semibold">Aligners Tray vs. Typodont Braces</span>
+              <span class="text-roseBrand font-bold">2 Options</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN 2-COLUMN EDITORIAL BODY + STICKY SIDEBAR -->
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        <!-- LEFT: STRUCTURED ARTICLE CONTENT (8 COLS) -->
+        <div class="lg:col-span-8 space-y-10">
+
+          <!-- 2. TWIN TREATMENT CARDS: 01 HOW BRACES WORK & 02 HOW CLEAR ALIGNERS WORK -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Section 01: How braces work -->
+            <section id="sec-braces" class="scroll-mt-24 bg-white rounded-[26px] border border-roseBrand/15 p-6 sm:p-7 shadow-2xs flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-roseSoft/60 rounded-bl-[48px] -z-0"></div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-espresso text-white font-serif font-bold text-base">
+                    01
+                  </span>
+                  <!-- Custom Orthodontic Bracket SVG Icon -->
+                  <svg class="w-8 h-8 text-roseBrand" viewBox="0 0 36 36" fill="none">
+                    <rect x="4" y="16" width="28" height="4" rx="2" fill="currentColor" fill-opacity="0.25"/>
+                    <rect x="11" y="10" width="14" height="16" rx="3" stroke="currentColor" stroke-width="2" fill="white"/>
+                    <circle cx="18" cy="18" r="2.5" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-[28px] font-semibold text-ink leading-tight">
+                  How braces work
+                </h2>
+                <p class="mt-3.5 text-[15px] leading-[1.78] text-ink/85">
+                  Brackets are fixed to the teeth and joined by a wire that your orthodontist adjusts at regular visits. Metal braces are the most common; ceramic braces blend with tooth colour. They are worn all the time and are suitable for a wide range of problems, including complex bite issues.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-roseBrand/10 flex items-center gap-2 text-xs font-semibold text-roseBrand">
+                <span>✦</span>
+                <span>Fixed 24/7 • Metal &amp; Ceramic Options</span>
+              </div>
+            </section>
+
+            <!-- Section 02: How clear aligners work -->
+            <section id="sec-aligners" class="scroll-mt-24 bg-white rounded-[26px] border border-roseBrand/15 p-6 sm:p-7 shadow-2xs flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-pink-50 rounded-bl-[48px] -z-0"></div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-roseBrand text-white font-serif font-bold text-base">
+                    02
+                  </span>
+                  <!-- Custom Clear Aligner Tray SVG Icon -->
+                  <svg class="w-8 h-8 text-roseBrand" viewBox="0 0 36 36" fill="none">
+                    <path d="M6 23C6 15 11 10 18 10C25 10 30 15 30 23C30 25.5 27.5 27 25 25.5C22.8 24.2 20.5 23.5 18 23.5C15.5 23.5 13.2 24.2 11 25.5C8.5 27 6 25.5 6 23Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+                    <path d="M12 15.5H24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-[28px] font-semibold text-ink leading-tight">
+                  How clear aligners work
+                </h2>
+                <p class="mt-3.5 text-[15px] leading-[1.78] text-ink/85">
+                  Clear aligners are a series of removable, transparent trays made for your teeth. You change to a new tray every one to two weeks. They are less visible and can be taken out for eating and brushing.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-roseBrand/10 flex items-center gap-2 text-xs font-semibold text-roseBrand">
+                <span>✦</span>
+                <span>Removable Trays • Swapped Every 1–2 Weeks</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- 3. INTERACTIVE DUAL-TRACK COMPARISON STUDIO: KEY DIFFERENCES -->
+          <section id="sec-differences" class="scroll-mt-24 bg-white rounded-[28px] border border-roseBrand/15 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-roseBrand/10">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-roseBrand">Interactive Comparison</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-0.5">Key differences</h2>
+                <p id="cmp-mode-caption" class="mt-1 text-xs text-muted">
+                  Showing <strong class="text-ink">Clear Aligners</strong> vs. <strong class="text-ink">Braces</strong> side by side across 6 factors.
+                </p>
+              </div>
+
+              <!-- Interactive Filter Pills -->
+              <div class="inline-flex flex-wrap rounded-full bg-cream p-1 border border-roseBrand/15 text-xs shrink-0">
+                <button onclick="highlightOption('all')" id="cmp-all" class="px-3.5 py-1.5 rounded-full font-semibold bg-roseBrand text-white shadow-2xs transition-all">
+                  Side-by-Side
+                </button>
+                <button onclick="highlightOption('aligners')" id="cmp-aligners" class="px-3.5 py-1.5 rounded-full font-medium text-ink/75 hover:text-roseBrand transition-all">
+                  Clear Aligners Only
+                </button>
+                <button onclick="highlightOption('braces')" id="cmp-braces" class="px-3.5 py-1.5 rounded-full font-medium text-ink/75 hover:text-roseBrand transition-all">
+                  Braces Only
+                </button>
+              </div>
+            </div>
+
+            <!-- Column Legend Header (Visible in Side-by-Side Mode) -->
+            <div id="cmp-legend-header" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-bold">
+              <div class="flex items-center gap-2 bg-emerald-50/80 text-emerald-900 border border-emerald-200/80 px-4 py-2.5 rounded-xl">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Column A: Clear Aligners (Removable Trays)</span>
+              </div>
+              <div class="flex items-center gap-2 bg-roseSoft/80 text-roseDark border border-roseBrand/20 px-4 py-2.5 rounded-xl">
+                <span class="w-2 h-2 rounded-full bg-roseBrand"></span>
+                <span>Column B: Braces (Metal &amp; Ceramic)</span>
+              </div>
+            </div>
+
+            <!-- 6 True Side-by-Side Comparison Matrix Cards -->
+            <div class="mt-5 space-y-4">
+              <!-- Row 1: Visibility -->
+              <div class="rounded-2xl border border-roseBrand/15 bg-cream/45 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-3 py-1 rounded-full">
+                    01 • Visibility
+                  </span>
+                  <span class="text-[11px] text-muted hidden sm:inline">Original note: Aligners are much less noticeable than metal braces.</span>
+                </div>
+                <div class="cmp-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="col-aligner rounded-xl bg-white border border-emerald-200/80 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-1.5">Clear Aligners</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Much less noticeable — transparent trays fit discreetly over your teeth.</p>
+                  </div>
+                  <div class="col-braces rounded-xl bg-white border border-roseBrand/15 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-2 py-0.5 rounded-md mb-1.5">Braces</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Metal brackets are visible; ceramic brackets blend closer to tooth colour.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: Eating -->
+              <div class="rounded-2xl border border-roseBrand/15 bg-cream/45 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-3 py-1 rounded-full">
+                    02 • Eating
+                  </span>
+                  <span class="text-[11px] text-muted hidden sm:inline">Original note: Aligners come out for meals; braces stay on.</span>
+                </div>
+                <div class="cmp-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="col-aligner rounded-xl bg-white border border-emerald-200/80 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-1.5">Clear Aligners</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Come out for meals — eat comfortably without food restrictions.</p>
+                  </div>
+                  <div class="col-braces rounded-xl bg-white border border-roseBrand/15 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-2 py-0.5 rounded-md mb-1.5">Braces</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Stay fixed on teeth, so hard, sticky, or crunchy foods must be avoided.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 3: Cleaning -->
+              <div class="rounded-2xl border border-roseBrand/15 bg-cream/45 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-3 py-1 rounded-full">
+                    03 • Cleaning
+                  </span>
+                  <span class="text-[11px] text-muted hidden sm:inline">Original note: Aligners are removed to brush and floss normally.</span>
+                </div>
+                <div class="cmp-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="col-aligner rounded-xl bg-white border border-emerald-200/80 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-1.5">Clear Aligners</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Removed before brushing and flossing so your oral hygiene routine stays normal.</p>
+                  </div>
+                  <div class="col-braces rounded-xl bg-white border border-roseBrand/15 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-2 py-0.5 rounded-md mb-1.5">Braces</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Need extra care and interdental brushing around fixed brackets and wires.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 4: Discipline -->
+              <div class="rounded-2xl border border-roseBrand/15 bg-cream/45 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-3 py-1 rounded-full">
+                    04 • Discipline
+                  </span>
+                  <span class="text-[11px] text-muted hidden sm:inline">Original note: Aligners require 20–22 hours daily wear.</span>
+                </div>
+                <div class="cmp-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="col-aligner rounded-xl bg-white border border-emerald-200/80 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-1.5">Clear Aligners</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Work only if worn about 20 to 22 hours a day — requires daily self-discipline.</p>
+                  </div>
+                  <div class="col-braces rounded-xl bg-white border border-roseBrand/15 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-2 py-0.5 rounded-md mb-1.5">Braces</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Fixed 24/7 on your teeth, so they work continuously and cannot be forgotten.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 5: Complexity -->
+              <div class="rounded-2xl border border-roseBrand/15 bg-cream/45 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-3 py-1 rounded-full">
+                    05 • Complexity
+                  </span>
+                  <span class="text-[11px] text-muted hidden sm:inline">Original note: Severe cases often suit braces; mild-to-moderate suit aligners.</span>
+                </div>
+                <div class="cmp-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="col-aligner rounded-xl bg-white border border-emerald-200/80 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-1.5">Clear Aligners</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Can handle many mild to moderate alignment and spacing cases effectively.</p>
+                  </div>
+                  <div class="col-braces rounded-xl bg-white border border-roseBrand/15 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-2 py-0.5 rounded-md mb-1.5">Braces</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Suitable for a wide range of cases, including complex bite corrections.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 6: Visits -->
+              <div class="rounded-2xl border border-roseBrand/15 bg-cream/45 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-3 py-1 rounded-full">
+                    06 • Visits
+                  </span>
+                  <span class="text-[11px] text-muted hidden sm:inline">Original note: Braces need regular adjustments; aligner reviews depend on plan.</span>
+                </div>
+                <div class="cmp-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="col-aligner rounded-xl bg-white border border-emerald-200/80 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mb-1.5">Clear Aligners</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Aligner check-up reviews depend on your customized digital tray plan.</p>
+                  </div>
+                  <div class="col-braces rounded-xl bg-white border border-roseBrand/15 p-3.5 shadow-2xs">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-roseBrand bg-roseSoft px-2 py-0.5 rounded-md mb-1.5">Braces</span>
+                    <p class="text-sm text-ink/90 leading-relaxed">Require regular in-clinic adjustment appointments to tighten and guide wires.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. CLINICAL DECISION CARD WITH 3-STEP VISUAL FLOW: HOW DO YOU DECIDE? -->
+          <section id="sec-decide" class="scroll-mt-24 bg-white rounded-[28px] border border-roseBrand/20 border-l-4 border-l-roseBrand p-6 sm:p-8 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-roseBrand">Orthodontic Evaluation</span>
+            <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-ink">How do you decide?</h2>
+            <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.78] text-ink/85">
+              Your orthodontist will examine your teeth and bite, take scans or X-rays, and explain which option is suitable for your case and what outcome is planned. Treatment time and cost depend on your case and are confirmed at consultation.
+            </p>
+
+            <!-- 3-Step Visual Flow -->
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="rounded-2xl bg-cream p-4 border border-roseBrand/10">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-full bg-roseBrand text-white text-xs font-bold flex items-center justify-center">1</span>
+                  <span class="text-[11px] text-roseBrand font-semibold">Step One</span>
+                </div>
+                <p class="mt-2.5 text-sm font-bold text-ink">Bite &amp; Tooth Scan</p>
+                <p class="mt-1 text-xs text-muted leading-relaxed">Complete examination of your teeth alignment and bite balance.</p>
+              </div>
+
+              <div class="rounded-2xl bg-cream p-4 border border-roseBrand/10">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-full bg-roseBrand text-white text-xs font-bold flex items-center justify-center">2</span>
+                  <span class="text-[11px] text-roseBrand font-semibold">Step Two</span>
+                </div>
+                <p class="mt-2.5 text-sm font-bold text-ink">X-Ray &amp; Outcome Plan</p>
+                <p class="mt-1 text-xs text-muted leading-relaxed">Diagnostic scans clarify whether aligners or braces fit best.</p>
+              </div>
+
+              <div class="rounded-2xl bg-cream p-4 border border-roseBrand/10">
+                <div class="flex items-center justify-between">
+                  <span class="w-7 h-7 rounded-full bg-roseBrand text-white text-xs font-bold flex items-center justify-center">3</span>
+                  <span class="text-[11px] text-roseBrand font-semibold">Step Three</span>
+                </div>
+                <p class="mt-2.5 text-sm font-bold text-ink">Cost &amp; Timeline Confirmed</p>
+                <p class="mt-1 text-xs text-muted leading-relaxed">Transparent treatment duration and fee plan before you begin.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. INTERACTIVE PATIENT CONSULTATION CHECKLIST: QUESTIONS TO ASK -->
+          <section id="sec-questions" class="scroll-mt-24 bg-gradient-to-br from-roseSoft via-[#FDF5F8] to-white border border-roseBrand/20 rounded-[28px] p-6 sm:p-8 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-roseBrand">Patient Visit Prep</span>
+                <h2 class="mt-0.5 font-serif text-2xl sm:text-3xl font-semibold text-ink">Questions to ask</h2>
+              </div>
+              <button
+                onclick="shareChecklistWhatsApp()"
+                id="wa-checklist-btn"
+                class="inline-flex items-center gap-2 text-xs font-semibold text-white bg-espresso hover:bg-roseDark px-4 py-2 rounded-full shadow-2xs transition-colors"
+              >
+                <span>💬</span> <span id="wa-checklist-label">Copy Checklist for Visit</span>
+              </button>
+            </div>
+            <p class="mt-2 text-xs text-muted">Tap to check off the questions you want to ask Dr. Vishal Dhanjani during your consultation:</p>
+
+            <div class="mt-4 space-y-2.5">
+              <label class="flex items-start gap-3 bg-white/90 hover:bg-white p-3.5 rounded-2xl border border-roseBrand/15 cursor-pointer transition-colors">
+                <input type="checkbox" checked class="mt-0.5 h-4 w-4 rounded accent-roseBrand cursor-pointer" />
+                <span class="text-sm text-ink/90 leading-snug">Am I a suitable candidate for clear aligners, or will braces give a more predictable bite result?</span>
+              </label>
+
+              <label class="flex items-start gap-3 bg-white/90 hover:bg-white p-3.5 rounded-2xl border border-roseBrand/15 cursor-pointer transition-colors">
+                <input type="checkbox" class="mt-0.5 h-4 w-4 rounded accent-roseBrand cursor-pointer" />
+                <span class="text-sm text-ink/90 leading-snug">How many months is my estimated treatment timeline, and how often will I need in-clinic reviews?</span>
+              </label>
+
+              <label class="flex items-start gap-3 bg-white/90 hover:bg-white p-3.5 rounded-2xl border border-roseBrand/15 cursor-pointer transition-colors">
+                <input type="checkbox" class="mt-0.5 h-4 w-4 rounded accent-roseBrand cursor-pointer" />
+                <span class="text-sm text-ink/90 leading-snug">Are retainers and post-treatment follow-ups included in my orthodontic plan?</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Medical Disclaimer Footnote Bar -->
+          <div class="bg-white/75 rounded-2xl border border-roseBrand/10 px-5 py-4 flex items-start gap-3">
+            <span class="text-roseBrand text-sm mt-0.5">ⓘ</span>
+            <p class="text-xs italic text-muted leading-relaxed">
+              This article is for general information only and is not a substitute for a clinical examination or personalised medical advice. Please consult a qualified dentist about your own situation.
+            </p>
+          </div>
+
+          <!-- Related Services Card (Exact Original Copy) -->
+          <div class="pt-1">
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-3">Related Services</h3>
+            <div
+              onclick="openBookingModal('Braces & Aligners Consultation')"
+              class="group cursor-pointer bg-white rounded-[24px] border border-roseBrand/20 p-6 flex items-center justify-between gap-4 card-hover shadow-2xs"
+            >
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-roseBrand bg-roseSoft px-2.5 py-0.5 rounded-full mb-2">
+                  Orthodontic Care
+                </span>
+                <h4 class="font-serif text-2xl font-semibold text-ink group-hover:text-roseBrand transition-colors">
+                  Braces &amp; Aligners
+                </h4>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">
+                  Metal, ceramic, and invisible aligners at Sure Smile, Khar West, Mumbai — orthodontic care for teens, adults, NRIs, and working professionals.
+                </p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-roseSoft group-hover:bg-roseBrand group-hover:text-white text-roseBrand flex items-center justify-center font-bold text-lg shrink-0 transition-colors">→</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: UPGRADED STICKY SIDEBAR (4 COLS) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 lg:self-start z-20 space-y-6">
+          <!-- Interactive Scroll-Spy Table of Contents -->
+          <div class="bg-white rounded-[24px] border border-roseBrand/15 p-6 shadow-2xs">
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-[11px] font-bold tracking-[0.16em] uppercase text-ink/75">ON THIS PAGE</p>
+              <span id="toc-progress-pct" class="text-[11px] font-bold text-roseBrand bg-roseSoft px-2 py-0.5 rounded-full">0%</span>
+            </div>
+            <nav id="toc-nav" class="space-y-2 text-sm border-l-2 border-roseBrand/15 pl-3.5">
+              <a href="#sec-braces" data-target="sec-braces" class="toc-link block py-1 text-muted hover:text-roseBrand transition-colors">01. How braces work</a>
+              <a href="#sec-aligners" data-target="sec-aligners" class="toc-link block py-1 text-muted hover:text-roseBrand transition-colors">02. How clear aligners work</a>
+              <a href="#sec-differences" data-target="sec-differences" class="toc-link block py-1 text-muted hover:text-roseBrand transition-colors">03. Key differences</a>
+              <a href="#sec-decide" data-target="sec-decide" class="toc-link block py-1 text-muted hover:text-roseBrand transition-colors">04. How do you decide?</a>
+              <a href="#sec-questions" data-target="sec-questions" class="toc-link block py-1 font-semibold text-roseBrand transition-colors">05. Questions to ask</a>
+            </nav>
+          </div>
+
+          <!-- Compact Doctor Clinical Trust Card -->
+          <div class="bg-white rounded-[24px] border border-roseBrand/15 p-5 shadow-2xs">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-roseSoft text-roseBrand font-serif font-bold text-base flex items-center justify-center shrink-0">
+                VD
+              </div>
+              <div>
+                <p class="text-xs font-bold text-ink">Dr. Vishal Dhanjani</p>
+                <p class="text-[11px] text-muted">MDS, Orthodontics &amp; Dentofacial Orthopaedics</p>
+              </div>
+            </div>
+            <div class="mt-3.5 pt-3.5 border-t border-roseBrand/10 grid grid-cols-2 gap-2 text-[11px]">
+              <div class="bg-cream rounded-xl p-2.5">
+                <span class="block text-muted">Consultation</span>
+                <span class="font-bold text-ink">₹500</span>
+              </div>
+              <div class="bg-cream rounded-xl p-2.5">
+                <span class="block text-muted">Location</span>
+                <span class="font-bold text-ink">Khar West</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleek Book Orthodontic Consultation Card -->
+          <div class="bg-gradient-to-br from-espresso via-[#3A1623] to-roseDark text-white rounded-[26px] p-6 shadow-lg relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-pink-400/15 blur-xl"></div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-pink-300 bg-white/10 px-2.5 py-1 rounded-full">
+              Khar West, Mumbai
+            </span>
+            <h3 class="mt-3 font-serif text-2xl font-semibold leading-snug">
+              Book Orthodontic Consultation
+            </h3>
+            <p class="mt-2 text-xs text-white/80 leading-relaxed">
+              Get a personalized bite evaluation and clarity on braces vs. clear aligners with Dr. Vishal Dhanjani.
+            </p>
+            <button
+              onclick="openBookingModal('Orthodontic Consultation')"
+              class="shine-btn mt-5 w-full bg-white text-espresso hover:bg-roseSoft text-xs font-bold py-3.5 px-4 rounded-full transition-colors shadow-sm"
+            >
+              Book Consultation →
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- BOTTOM "MORE ARTICLES" 3-COLUMN VISUAL GRID -->
+      <section class="mt-16 pt-10 border-t border-roseBrand/15">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-roseBrand">Continue Reading</span>
+            <h2 class="font-serif text-3xl font-semibold text-ink">More Articles</h2>
+          </div>
+          <button onclick="switchView('listing')" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-roseBrand hover:text-roseDark bg-white border border-roseBrand/20 px-4 py-2 rounded-full shadow-2xs transition-colors">
+            View All Articles <span>→</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Dental Implants -->
+          <article onclick="switchView('listing')" class="group cursor-pointer bg-white rounded-[24px] border border-roseBrand/15 overflow-hidden card-hover flex flex-col shadow-2xs">
+            <div class="aspect-video bg-gradient-to-br from-[#F1F5F9] via-[#E8EEF5] to-[#DCE4EE] relative overflow-hidden flex items-center justify-center p-4">
+              <span class="absolute top-3 left-3 z-10 bg-white/90 text-[10px] font-bold uppercase tracking-wider text-roseBrand px-2.5 py-1 rounded-full">Dental Implants</span>
+              <svg class="card-graphic w-full max-w-[230px] h-auto" viewBox="0 0 320 180" fill="none">
+                <path d="M40 132H280L264 148H56L40 132Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/>
+                <rect x="104" y="34" width="112" height="96" rx="16" fill="white" fill-opacity="0.7" stroke="#94A3B8" stroke-width="1.8"/>
+                <rect x="122" y="54" width="22" height="32" rx="6" fill="#FFFDF9" stroke="#CBD5E1"/>
+                <rect x="148" y="52" width="24" height="34" rx="7" fill="#FFFDF9" stroke="#94A3B8" stroke-width="1.5"/>
+                <rect x="176" y="54" width="22" height="32" rx="6" fill="#FFFDF9" stroke="#CBD5E1"/>
+                <rect x="155" y="86" width="10" height="34" rx="3" fill="#64748B"/>
+                <line x1="153" y1="93" x2="167" y2="93" stroke="#334155" stroke-width="2"/>
+                <line x1="153" y1="100" x2="167" y2="100" stroke="#334155" stroke-width="2"/>
+                <line x1="153" y1="107" x2="167" y2="107" stroke="#334155" stroke-width="2"/>
+                <text x="160" y="172" text-anchor="middle" fill="#64748B" font-size="9" font-weight="600">dental-implant-cost-mumbai.webp</text>
+              </svg>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-roseBrand">DENTAL IMPLANTS <span class="text-muted font-normal normal-case">• 2 min read</span></div>
+                <h3 class="mt-2 font-serif text-xl font-semibold text-ink group-hover:text-roseBrand transition-colors">
+                  Dental Implant Cost in Mumbai: What You Actually Pay For
+                </h3>
+                <p class="mt-2 text-xs text-muted line-clamp-2">
+                  What affects the cost of a dental implant in Mumbai, what the price usually includes, and the questions to ask your dentist before you decide.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-roseBrand/10 flex items-center justify-between text-xs font-bold text-roseBrand">
+                <span>Read guide</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Root Canal -->
+          <article onclick="switchView('listing')" class="group cursor-pointer bg-white rounded-[24px] border border-roseBrand/15 overflow-hidden card-hover flex flex-col shadow-2xs">
+            <div class="aspect-video bg-gradient-to-br from-[#EAF5F5] via-[#E1EFEF] to-[#D4E7E7] relative overflow-hidden flex items-center justify-center p-4">
+              <span class="absolute top-3 left-3 z-10 bg-white/90 text-[10px] font-bold uppercase tracking-wider text-roseBrand px-2.5 py-1 rounded-full">Root Canal</span>
+              <svg class="card-graphic w-full max-w-[230px] h-auto" viewBox="0 0 320 180" fill="none">
+                <path d="M55 140C55 110 75 96 105 96H145C160 96 170 106 170 120V145H55V140Z" fill="#7AB3B5"/>
+                <rect x="48" y="64" width="24" height="58" rx="12" fill="#8EC3C5"/>
+                <g transform="translate(198, 42)">
+                  <rect x="0" y="88" width="76" height="12" rx="4" fill="#CBD5E1"/>
+                  <path d="M14 28C14 14 26 8 38 8C50 8 62 14 62 28C62 42 56 54 53 88H43L38 62L33 88H23C20 54 14 42 14 28Z" fill="#FFFDF9" stroke="#CBD5E1" stroke-width="2"/>
+                  <path d="M27 32C27 24 32 20 38 20C44 20 49 24 49 32C49 42 46 56 46 82H43L38 56L33 82H30C30 56 27 42 27 32Z" fill="#E11D48" fill-opacity="0.78"/>
+                </g>
+                <text x="160" y="172" text-anchor="middle" fill="#64748B" font-size="9" font-weight="600">is-root-canal-painful.webp</text>
+              </svg>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-roseBrand">ROOT CANAL <span class="text-muted font-normal normal-case">• 1 min read</span></div>
+                <h3 class="mt-2 font-serif text-xl font-semibold text-ink group-hover:text-roseBrand transition-colors">
+                  Is a Root Canal Painful? What to Expect
+                </h3>
+                <p class="mt-2 text-xs text-muted line-clamp-2">
+                  What a root canal feels like today, why it is done, how long recovery takes, and when to see a dentist.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-roseBrand/10 flex items-center justify-between text-xs font-bold text-roseBrand">
+                <span>Read guide</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: General Dentistry -->
+          <article onclick="switchView('listing')" class="group cursor-pointer bg-white rounded-[24px] border border-roseBrand/15 overflow-hidden card-hover flex flex-col shadow-2xs">
+            <div class="aspect-video bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E5EBF2] relative overflow-hidden flex items-center justify-center p-4">
+              <span class="absolute top-3 left-3 z-10 bg-white/90 text-[10px] font-bold uppercase tracking-wider text-roseBrand px-2.5 py-1 rounded-full">General Dentistry</span>
+              <svg class="card-graphic w-full max-w-[230px] h-auto" viewBox="0 0 320 180" fill="none">
+                <g transform="rotate(-14 95 90)">
+                  <rect x="92" y="54" width="6" height="88" rx="3" fill="#94A3B8"/>
+                  <circle cx="95" cy="42" r="14" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
+                </g>
+                <g transform="rotate(-14 180 90)">
+                  <rect x="174" y="48" width="10" height="94" rx="5" fill="#E7D7C1"/>
+                  <rect x="163" y="34" width="14" height="22" rx="3" fill="#FFFBEB" stroke="#D6D3D1"/>
+                </g>
+                <rect x="218" y="68" width="36" height="44" rx="8" fill="white" stroke="#CBD5E1" stroke-width="2"/>
+                <circle cx="236" cy="92" r="10" stroke="#94A3B8" stroke-width="2"/>
+                <text x="160" y="172" text-anchor="middle" fill="#64748B" font-size="9" font-weight="600">how-often-visit-dentist.webp</text>
+              </svg>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-roseBrand">GENERAL DENTISTRY <span class="text-muted font-normal normal-case">• 1 min read</span></div>
+                <h3 class="mt-2 font-serif text-xl font-semibold text-ink group-hover:text-roseBrand transition-colors">
+                  How Often Should You Visit the Dentist?
+                </h3>
+                <p class="mt-2 text-xs text-muted line-clamp-2">
+                  How often to have a dental check-up and cleaning, who needs to go more often, and what happens at a routine visit.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-roseBrand/10 flex items-center justify-between text-xs font-bold text-roseBrand">
+                <span>Read guide</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Clinic Info Strip (Exact Original Copy) -->
+        <div class="mt-12 pt-8 border-t border-roseBrand/10 text-center text-xs text-muted space-y-1.5">
+          <p>6, Sai Sangeet, Ground Floor, 368 Linking Rd, Khar, Khar West, Mumbai, Maharashtra 400052</p>
+          <p>+91 79000 29367</p>
+          <p>Treatment visits start from ₹4,000; consultation ₹500</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- SHARED DARK ESPRESSO FOOTER                               -->
+  <!-- ========================================================= -->
+  <footer id="footer-contact" class="bg-espresso text-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <!-- Brand Column -->
+      <div class="md:col-span-5 space-y-4">
+        <div class="inline-block bg-white rounded-lg px-3 py-1.5">
+          <span class="font-sans font-extrabold text-pink-500 text-lg tracking-tight">sure smile<sup class="text-[10px]">®</sup></span>
+          <span class="block text-[8px] font-semibold text-pink-400 -mt-1">dental clinic &amp; orthodontic centre</span>
+        </div>
+        <p class="font-serif italic text-sm text-white/85">
+          “We enSURE… you SMILE, always!”
+        </p>
+        <div class="flex items-center gap-3 pt-1">
+          <button onclick="openBookingModal('WhatsApp Chat')" class="w-9 h-9 rounded-full border border-white/25 hover:border-white flex items-center justify-center text-xs transition-colors" aria-label="WhatsApp">
+            WA
+          </button>
+          <button onclick="openBookingModal('Instagram Profile')" class="w-9 h-9 rounded-full border border-white/25 hover:border-white flex items-center justify-center text-xs transition-colors" aria-label="Instagram">
+            IG
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="md:col-span-3 space-y-2.5 text-xs">
+        <p class="font-bold uppercase tracking-widest text-white/90 mb-3">QUICK LINKS</p>
+        <ul class="space-y-2 text-white/75">
+          <li><a href="#" onclick="event.preventDefault(); switchView('listing')" class="hover:text-white">About</a></li>
+          <li><a href="#" onclick="event.preventDefault(); switchView('listing')" class="hover:text-white">Services</a></li>
+          <li><a href="#" onclick="event.preventDefault(); switchView('article')" class="hover:text-white">Doctors</a></li>
+          <li><a href="#" onclick="event.preventDefault(); switchView('listing')" class="hover:text-white text-pink-300 font-semibold">Blog</a></li>
+          <li><a href="#" onclick="event.preventDefault(); switchView('listing')" class="hover:text-white">Technology</a></li>
+          <li><a href="#footer-contact" class="hover:text-white">Location</a></li>
+          <li><a href="#footer-contact" class="hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="md:col-span-4 space-y-3 text-xs text-white/80">
+        <p class="font-bold uppercase tracking-widest text-white/90 mb-3">CONTACT</p>
+        <p class="leading-relaxed">
+          📍 6, Sai Sangeet, Ground Floor, 368 Linking Rd, Khar, Khar West, Mumbai, Maharashtra 400052
+        </p>
+        <p>📞 +91 79000 29367</p>
+        <p>🕒 Mon–Sat: 10:00 AM–1:30 PM and 4:30 PM–8:00 PM</p>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/60">
+        <p>© 2026 Sure Smile Dental Clinic and Orthodontic Centre. All rights reserved.</p>
+        <p class="italic">Registered trademark ®</p>
+        <p>Made with love by <span class="underline">WORDPINCHH</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPOINTMENT BOOKING MODAL (NO ALERT() USED)               -->
+  <!-- ========================================================= -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-espresso/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-roseBrand/15 relative">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream text-ink/70 hover:text-roseBrand flex items-center justify-center text-sm font-bold">
+        ✕
+      </button>
+      <span class="text-[11px] font-bold uppercase tracking-widest text-roseBrand">Sure Smile Dental Clinic</span>
+      <h3 id="modal-title" class="mt-1 font-serif text-2xl font-semibold text-ink">Book Appointment</h3>
+      <p class="mt-1 text-xs text-muted">Khar West, Mumbai • Consultation ₹500</p>
+
+      <form onsubmit="submitBooking(event)" class="mt-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-ink mb-1">Full Name</label>
+          <input type="text" required placeholder="e.g. Rohan Mehta" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBrand/20 text-sm focus:outline-none focus:border-roseBrand" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-ink mb-1">Phone / WhatsApp Number</label>
+          <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-roseBrand/20 text-sm focus:outline-none focus:border-roseBrand" />
+        </div>
+        <button type="submit" class="w-full bg-roseBrand hover:bg-roseDark text-white text-sm font-semibold py-3 rounded-full transition-colors shadow-sm">
+          Confirm Request
+        </button>
+      </form>
+      <p id="modal-feedback" class="hidden mt-3 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center font-medium">
+        Thank you! Our Khar West reception desk will reach out shortly on WhatsApp.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE VIEW SWITCHING & FILTER LOGIC                 -->
+  <!-- ========================================================= -->
+  <script>
+    function switchView(viewName) {
+      const listingEl = document.getElementById('view-listing');
+      const articleEl = document.getElementById('view-article');
+      const tabListing = document.getElementById('tab-listing');
+      const tabArticle = document.getElementById('tab-article');
+      const progressWrap = document.getElementById('reading-progress-wrap');
+
+      if (viewName === 'listing') {
+        listingEl.classList.remove('hidden');
+        articleEl.classList.add('hidden');
+        progressWrap.classList.add('hidden');
+        tabListing.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-roseBrand text-white shadow-sm';
+        tabArticle.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-white/75 hover:text-white';
+      } else {
+        listingEl.classList.add('hidden');
+        articleEl.classList.remove('hidden');
+        progressWrap.classList.remove('hidden');
+        tabArticle.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-roseBrand text-white shadow-sm';
+        tabListing.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-white/75 hover:text-white';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterPosts(category) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach((btn) => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-roseBrand to-roseDark text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink/75 hover:bg-roseSoft hover:text-roseBrand transition-all';
+        }
+      });
+
+      const featured = document.getElementById('featured-card');
+      const cards = document.querySelectorAll('.article-card');
+
+      if (category === 'All' || featured.dataset.category === category) {
+        featured.classList.remove('hidden');
+      } else {
+        featured.classList.add('hidden');
+      }
+
+      cards.forEach((card) => {
+        if (category === 'All' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function highlightOption(mode) {
+      ['all', 'aligners', 'braces'].forEach((id) => {
+        const el = document.getElementById('cmp-' + id);
+        if (id === mode) {
+          el.className = 'px-3.5 py-1.5 rounded-full font-semibold bg-roseBrand text-white shadow-2xs transition-all';
+        } else {
+          el.className = 'px-3.5 py-1.5 rounded-full font-medium text-ink/75 hover:text-roseBrand transition-all';
+        }
+      });
+
+      const caption = document.getElementById('cmp-mode-caption');
+      const legend = document.getElementById('cmp-legend-header');
+
+      if (mode === 'all') {
+        caption.innerHTML = 'Showing <strong class="text-ink">Clear Aligners</strong> vs. <strong class="text-ink">Braces</strong> side by side across 6 factors.';
+        legend.classList.remove('hidden');
+      } else if (mode === 'aligners') {
+        caption.innerHTML = 'Filtered view: Showing <strong class="text-emerald-700">Clear Aligners</strong> details only across all 6 factors.';
+        legend.classList.add('hidden');
+      } else {
+        caption.innerHTML = 'Filtered view: Showing <strong class="text-roseBrand">Braces (Metal &amp; Ceramic)</strong> details only across all 6 factors.';
+        legend.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.cmp-grid').forEach((grid) => {
+        if (mode === 'all') {
+          grid.className = 'cmp-grid grid grid-cols-1 sm:grid-cols-2 gap-3';
+        } else {
+          grid.className = 'cmp-grid grid grid-cols-1 gap-3';
+        }
+      });
+
+      document.querySelectorAll('.col-aligner').forEach((card) => {
+        card.classList.toggle('hidden', mode === 'braces');
+      });
+
+      document.querySelectorAll('.col-braces').forEach((card) => {
+        card.classList.toggle('hidden', mode === 'aligners');
+      });
+    }
+
+    function copyArticleLink() {
+      const label = document.getElementById('copy-link-label');
+      const tempInput = document.createElement('input');
+      tempInput.value = 'https://suresmileclinic.com/blog/braces-vs-clear-aligners';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      label.textContent = 'Link Copied!';
+      setTimeout(() => {
+        label.textContent = 'Share Article';
+      }, 2000);
+    }
+
+    function shareChecklistWhatsApp() {
+      const label = document.getElementById('wa-checklist-label');
+      const items = Array.from(document.querySelectorAll('#sec-questions input[type="checkbox"]:checked'))
+        .map((cb, idx) => `${idx + 1}. ${cb.nextElementSibling.textContent.trim()}`)
+        .join('\n');
+      const text = `Questions for Dr. Vishal Dhanjani (Sure Smile Dental Clinic):\n${items || 'Consultation inquiry: Braces vs Clear Aligners'}`;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      label.textContent = 'Checklist Copied!';
+      setTimeout(() => {
+        label.textContent = 'Copy Checklist for Visit';
+      }, 2000);
+    }
+
+    function updateScrollSpy() {
+      const articleEl = document.getElementById('view-article');
+      if (articleEl.classList.contains('hidden')) return;
+
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+      document.getElementById('reading-progress-bar').style.width = pct + '%';
+      const pctBadge = document.getElementById('toc-progress-pct');
+      if (pctBadge) pctBadge.textContent = pct + '%';
+
+      const sections = ['sec-braces', 'sec-aligners', 'sec-differences', 'sec-decide', 'sec-questions'];
+      let currentId = sections[0];
+      sections.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= 180) {
+          currentId = id;
+        }
+      });
+
+      document.querySelectorAll('.toc-link').forEach((link) => {
+        if (link.dataset.target === currentId) {
+          link.className = 'toc-link block py-1 font-bold text-roseBrand transition-colors';
+        } else {
+          link.className = 'toc-link block py-1 text-muted hover:text-roseBrand transition-colors';
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollSpy);
+    window.addEventListener('load', () => {
+      document.getElementById('reading-progress-wrap').classList.remove('hidden');
+      updateScrollSpy();
+    });
+
+    function openBookingModal(titleText) {
+      document.getElementById('modal-title').textContent = titleText || 'Book Appointment';
+      document.getElementById('modal-feedback').classList.add('hidden');
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      document.getElementById('modal-feedback').classList.remove('hidden');
+      setTimeout(() => {
+        closeBookingModal();
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
